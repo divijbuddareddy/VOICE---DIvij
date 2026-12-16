@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Brain, Play, Workflow, Wrench } from 'lucide-react';
+import { ArrowRight, Brain, Play, Workflow } from 'lucide-react';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -18,24 +18,16 @@ const WALKTHROUGH_STEPS = [
     },
     {
         step: 2,
-        title: "Create Tools",
-        description: "Set up reusable actions like External HTTP APIs, Calculator, End Call, Transfer Call, or MCP Servers for your agent to call.",
-        href: "/tools",
-        cta: "Go to Tools",
-        icon: Wrench,
-    },
-    {
-        step: 3,
         title: "Build Your Voice Agent",
-        description: "Create a workflow, write your agent prompt, attach your tools to the agent node, and save.",
+        description: "Create a workflow, write your agent prompt, configure conversation nodes, and save.",
         href: "/workflow",
         cta: "Go to Voice Agents",
         icon: Workflow,
     },
     {
-        step: 4,
+        step: 3,
         title: "Test & Review Runs",
-        description: "Test your agent in the workflow editor and inspect transcripts, tool calls, and recordings.",
+        description: "Test your agent in the workflow editor and inspect transcripts and recordings.",
         href: "/usage",
         cta: "View Agent Runs",
         icon: Play,
@@ -76,11 +68,11 @@ export default function OverviewPage() {
                     <CardHeader>
                         <CardTitle className="text-xl">Getting Started Walkthrough</CardTitle>
                         <CardDescription>
-                            Follow these 4 steps to go from setup to a working voice AI agent with tools.
+                            Follow these 3 steps to go from setup to a working voice AI agent.
                         </CardDescription>
                     </CardHeader>
                     <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             {WALKTHROUGH_STEPS.map((item) => {
                                 const Icon = item.icon;
                                 return (

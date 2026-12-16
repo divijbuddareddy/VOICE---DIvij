@@ -17,7 +17,6 @@ import {
   Phone,
   TrendingUp,
   Workflow,
-  Wrench,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -94,11 +93,6 @@ const NAV_SECTIONS: SidebarNavSection[] = [
         url: "/telephony-configurations",
         icon: Phone,
         showsTelephonyWarning: true,
-      },
-      {
-        title: "Tools",
-        url: "/tools",
-        icon: Wrench,
       },
       {
         title: "Files",
