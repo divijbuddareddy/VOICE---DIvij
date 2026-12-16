@@ -1,10 +1,8 @@
 "use client";
 
-import { ExternalLink, RefreshCw } from "lucide-react";
-import Link from "next/link";
+import { Calculator, Cog, Globe, PhoneForwarded, PhoneOff, Puzzle, RefreshCw } from "lucide-react";
 import { useState } from "react";
 
-import { renderToolIcon } from "@/app/tools/config";
 import { useWorkflowOptional } from "@/app/workflow/[workflowId]/contexts/WorkflowContext";
 import type { ToolResponse } from "@/client/types.gen";
 import { Button } from "@/components/ui/button";
@@ -14,6 +12,21 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { TOOLS_INTRODUCTION_DOC_URL } from "@/constants/documentation";
 
 import { type McpDiscoveredTool, refreshMcpTools } from "./mcpRefresh";
+
+const TOOL_ICON_MAP = {
+    http_api: Globe,
+    end_call: PhoneOff,
+    transfer_call: PhoneForwarded,
+    calculator: Calculator,
+    mcp: Puzzle,
+    native: Cog,
+    integration: Puzzle,
+} as const;
+
+function renderToolIcon(category: string, className: string = "w-5 h-5 text-white") {
+    const Icon = TOOL_ICON_MAP[category as keyof typeof TOOL_ICON_MAP] ?? Globe;
+    return <Icon className={className} />;
+}
 
 interface ToolSelectorProps {
     value: string[];
@@ -154,15 +167,9 @@ export function ToolSelector({
 
             {activeTools.length === 0 ? (
                 <div className="p-4 border rounded-md text-center">
-                    <p className="text-sm text-muted-foreground mb-2">
+                    <p className="text-sm text-muted-foreground">
                         No tools available.
                     </p>
-                    <Button variant="outline" size="sm" asChild>
-                        <Link href="/tools" target="_blank">
-                            <ExternalLink className="h-4 w-4 mr-2" />
-                            Create a Tool
-                        </Link>
-                    </Button>
                 </div>
             ) : (
                 <Tabs defaultValue="http">
@@ -335,17 +342,6 @@ export function ToolSelector({
                             })}
                         </div>
                     </TabsContent>
-
-                    <div className="mt-2 p-2 bg-muted/30 rounded-md">
-                        <Link
-                            href="/tools"
-                            target="_blank"
-                            className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
-                        >
-                            <ExternalLink className="h-4 w-4" />
-                            Manage Tools
-                        </Link>
-                    </div>
                 </Tabs>
             )}
 
