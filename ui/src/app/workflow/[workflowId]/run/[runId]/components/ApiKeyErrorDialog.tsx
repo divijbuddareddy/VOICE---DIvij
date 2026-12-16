@@ -60,7 +60,7 @@ export const ApiKeyErrorDialog = ({
                                 <p className="font-medium text-foreground">{error}</p>
                                 {isBillingCreditsError && (
                                     <p className="text-muted-foreground">
-                                        Purchase credits from Billing to continue using AI A L Voice Builder-managed models.
+                                        Purchase credits from Billing to continue using Voice AI Agent Builder-managed models.
                                     </p>
                                 )}
                                 {isServiceKeyOrgMismatch && (

@@ -29,7 +29,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI A L Voice Builder",
+  title: "Voice AI Agent Builder",
   description: "Open Source Voice Assistant Workflow Builder",
   icons: {
     icon: "/aal-logo.jpg",

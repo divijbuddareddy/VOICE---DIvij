@@ -2133,7 +2133,7 @@ export type DocumentUploadResponseSchema = {
 };
 
 /**
- * AI A L
+ * Voice AI
  */
 export type DograhEmbeddingsConfiguration = {
     /**
@@ -2153,7 +2153,7 @@ export type DograhEmbeddingsConfiguration = {
 };
 
 /**
- * AI A L
+ * Voice AI
  */
 export type DograhLlmService = {
     /**
@@ -2195,7 +2195,7 @@ export type DograhManagedAiModelConfiguration = {
 };
 
 /**
- * AI A L
+ * Voice AI
  */
 export type DograhSttService = {
     /**
@@ -2221,7 +2221,7 @@ export type DograhSttService = {
 };
 
 /**
- * AI A L
+ * Voice AI
  */
 export type DograhTtsService = {
     /**

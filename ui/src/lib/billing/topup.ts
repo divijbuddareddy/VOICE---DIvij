@@ -97,7 +97,7 @@ export async function startTopUp(
       key: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_TD0IE8tqUIcoXr",
       amount: amountPaise,
       currency: "INR",
-      name: "AAL Voice Builder",
+      name: "Voice AI Agent Builder",
       description: `Purchase of $${amountUsd} credits`,
       order_id: order_id,
       handler: async function (response: any) {

@@ -1,4 +1,4 @@
-"""Quota checking service for AI A L Voice Builder credits.
+"""Quota checking service for Voice AI Agent Builder credits.
 
 This module provides reusable quota checking functionality that can be used
 across different endpoints (WebRTC signaling, telephony, public API triggers).
@@ -33,13 +33,13 @@ OSS_QUOTA_EXCEEDED_MESSAGE = (
 )
 
 HOSTED_QUOTA_EXCEEDED_MESSAGE = (
-    "You have exhausted your AI A L Voice Builder credits. "
+    "You have exhausted your Voice AI Agent Builder credits. "
     "Please purchase more credits from /billing "
     "or change providers in Models configurations."
 )
 
 SERVICE_TOKEN_ORG_MISMATCH_MESSAGE = (
-    "The AI A L service token being used is created from another account. "
+    "The Voice AI service token being used is created from another account. "
     "Please create a new service token from the Developers tab and use it in "
     "your model configuration."
 )
@@ -211,7 +211,7 @@ async def _authorize_hosted_workflow_run_start(
         return QuotaCheckResult(
             has_quota=False,
             error_code="quota_check_failed",
-            error_message="Could not verify AI A L credits. Please try again.",
+            error_message="Could not verify Voice AI credits. Please try again.",
         )
 
     remaining = _safe_float(authorization.get("remaining_credits"))
@@ -220,7 +220,7 @@ async def _authorize_hosted_workflow_run_start(
         or remaining < MINIMUM_DOGRAH_CREDITS_FOR_CALL
     ):
         logger.warning(
-            "Insufficient AI A L credits for org {}: {:.2f} credits remaining",
+            "Insufficient Voice AI credits for org {}: {:.2f} credits remaining",
             organization_id,
             remaining,
         )
@@ -240,10 +240,10 @@ async def _authorize_hosted_workflow_run_start(
         return QuotaCheckResult(
             has_quota=False,
             error_code="quota_check_failed",
-            error_message="Could not verify AI A L credits. Please try again.",
+            error_message="Could not verify Voice AI credits. Please try again.",
         )
     logger.info(
-        "AI A L run authorization passed for org {}: {:.2f} credits remaining",
+        "Voice AI run authorization passed for org {}: {:.2f} credits remaining",
         organization_id,
         remaining,
     )
@@ -263,17 +263,17 @@ async def _authorize_oss_dograh_keys(
             # Require at least $0.10 for a short call
             if remaining < MINIMUM_DOGRAH_CREDITS_FOR_CALL:
                 logger.warning(
-                    f"Insufficient AI A L credits for key ...{api_key[-8:]}: "
+                    f"Insufficient Voice AI credits for key ...{api_key[-8:]}: "
                     f"${remaining:.2f} remaining"
                 )
                 return _insufficient_oss_quota_result()
 
             logger.info(
-                f"AI A L quota check passed for key ...{api_key[-8:]}: "
+                f"Voice AI quota check passed for key ...{api_key[-8:]}: "
                 f"{remaining:.2f} credits remaining"
             )
         except Exception as e:
-            logger.error(f"Failed to check quota for AI A L key: {str(e)}")
+            logger.error(f"Failed to check quota for Voice AI key: {str(e)}")
             error_str = str(e)
             if (
                 "404" in error_str
@@ -290,7 +290,7 @@ async def _authorize_oss_dograh_keys(
             return QuotaCheckResult(
                 has_quota=False,
                 error_code="quota_check_failed",
-                error_message="Could not verify AI A L credits. Please try again.",
+                error_message="Could not verify Voice AI credits. Please try again.",
             )
 
     return QuotaCheckResult(has_quota=True)
@@ -335,7 +335,7 @@ async def _authorize_oss_managed_v2_correlation(
         return QuotaCheckResult(
             has_quota=False,
             error_code="quota_check_failed",
-            error_message="Could not verify AI A L credits. Please try again.",
+            error_message="Could not verify Voice AI credits. Please try again.",
         )
 
     return QuotaCheckResult(has_quota=True)

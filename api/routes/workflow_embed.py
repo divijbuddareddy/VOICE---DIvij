@@ -18,7 +18,7 @@ router = APIRouter(prefix="/workflow")
 
 def generate_embed_script(token: EmbedTokenModel) -> str:
     base_url = UI_APP_URL.rstrip('/')
-    return f"""<!-- AI A L Voice Builder Widget -->
+    return f"""<!-- Voice AI Agent Builder Widget -->
 <script>
   (function(d, s, id) {{
     var js, fjs = d.getElementsByTagName(s)[0];

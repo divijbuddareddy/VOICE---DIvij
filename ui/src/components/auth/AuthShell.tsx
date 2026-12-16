@@ -76,7 +76,7 @@ export function AuthShell({
             Need on-prem, data residency &amp; a data perimeter?
           </h2>
           <p className="text-sm text-zinc-400">
-            We deploy AI A L Voice Builder inside your environment for regulated and
+            We deploy Voice AI Agent Builder inside your environment for regulated and
             high-scale teams.
           </p>
           {enterpriseSlot}
