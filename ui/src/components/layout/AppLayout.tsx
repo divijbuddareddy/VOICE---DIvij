@@ -1,8 +1,8 @@
 "use client";
 
-import { AlertTriangle, Menu, RefreshCw } from "lucide-react";
+import { AlertTriangle, ArrowLeft, Menu, RefreshCw } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import React, { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
@@ -14,13 +14,34 @@ import { AppSidebar } from "./AppSidebar";
 
 function AppHeader() {
   const { toggleSidebar } = useSidebar();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/overview");
+    }
+  };
 
   return (
-    <header className="sticky top-0 z-50 flex items-center justify-between border-b border-border/60 bg-background/70 px-4 py-2 backdrop-blur-md supports-[backdrop-filter]:bg-background/55">
+    <header className="sticky top-0 z-50 flex items-center justify-between border-b border-border/60 bg-background/80 px-4 py-2 backdrop-blur-md supports-[backdrop-filter]:bg-background/65">
       <div className="flex items-center gap-3">
         <Button variant="ghost" size="icon" onClick={toggleSidebar} aria-label="Open menu" className="md:hidden">
           <Menu className="h-5 w-5" />
         </Button>
+        {pathname !== "/overview" && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={handleBack}
+            className="h-8 gap-1.5 border-primary/40 text-foreground hover:bg-accent"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            Back
+          </Button>
+        )}
         <Link href="/" className="text-lg font-bold md:hidden text-foreground">Voice AI Agent Builder</Link>
       </div>
       <div className="flex items-center gap-3">
