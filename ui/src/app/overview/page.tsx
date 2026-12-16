@@ -14,7 +14,7 @@ export default function OverviewPage() {
         <div className="container mx-auto px-4 py-8">
             <div className="max-w-4xl mx-auto">
                 {/* Welcome Card */}
-                <Card className="mb-8">
+                <Card className="mb-8 border-l-4 border-l-primary bg-gradient-to-r from-emerald-50/90 to-white dark:from-emerald-950/30 dark:to-card">
                     <CardHeader>
                         <CardTitle className="text-3xl">
                             {isOSSMode ? (
@@ -63,7 +63,7 @@ export default function OverviewPage() {
                             </CardDescription>
                         </CardHeader>
                         <CardContent>
-                            <Button asChild variant="outline">
+                            <Button asChild variant="outline" className="border-primary/50 text-foreground hover:bg-accent">
                                 <Link href="/model-configurations">
                                     Configure Models
                                 </Link>

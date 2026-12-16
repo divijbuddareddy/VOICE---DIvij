@@ -228,7 +228,7 @@ export function AppSidebar() {
         className={cn(
           "rounded-xl transition-colors hover:bg-accent hover:text-accent-foreground",
           isItemActive &&
-            "bg-cta/15 font-semibold text-foreground hover:bg-cta/20 hover:text-foreground"
+            "bg-emerald-100/90 font-semibold text-black border border-emerald-300/80 hover:bg-emerald-200/70 hover:text-black dark:bg-cta/20 dark:text-foreground dark:border-cta/30"
         )}
       >
         <Link

@@ -54,32 +54,32 @@
   --card-foreground: #000000;
   --popover: #FFFFFF;
   --popover-foreground: #000000;
-  --primary: #16A34A;
+  --primary: #15803D;
   --primary-foreground: #FFFFFF;
   --secondary: #DCFCE7;
-  --secondary-foreground: #000000;
-  --muted: #DCFCE7;
-  --muted-foreground: #111827;
+  --secondary-foreground: #052E16;
+  --muted: #ECFDF5;
+  --muted-foreground: #1F2937;
   --accent: #DCFCE7;
   --accent-foreground: #000000;
-  --destructive: #EF4444;
-  --border: #BBF7D0;
-  --input: #BBF7D0;
-  --ring: #16A34A;
-  --chart-1: #3B82F6;
-  --chart-2: #10B981;
+  --destructive: #DC2626;
+  --border: #A7F3D0;
+  --input: #86EFAC;
+  --ring: #15803D;
+  --chart-1: #16A34A;
+  --chart-2: #0D9488;
   --chart-3: #F59E0B;
-  --chart-4: #6366F1;
+  --chart-4: #2563EB;
   --chart-5: #EC4899;
   --sidebar: #FFFFFF;
   --sidebar-foreground: #000000;
-  --sidebar-primary: #16A34A;
+  --sidebar-primary: #15803D;
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #DCFCE7;
   --sidebar-accent-foreground: #000000;
-  --sidebar-border: #BBF7D0;
-  --sidebar-ring: #16A34A;
-  --cta: #16A34A;
+  --sidebar-border: #A7F3D0;
+  --sidebar-ring: #15803D;
+  --cta: #15803D;
   --cta-foreground: #FFFFFF;
   --brand-imprint: none;
 }
@@ -280,6 +280,10 @@
 .app-sidebar-dock [data-slot="sidebar-inner"] {
   border-radius: 1.25rem;
   overflow: hidden;
+  border: 1px solid var(--sidebar-border);
+  box-shadow:
+    0 10px 30px -10px rgb(21 128 61 / 0.14),
+    0 2px 8px -2px rgb(0 0 0 / 0.06);
 }
 
 .dark .app-sidebar-dock [data-slot="sidebar-inner"] {
@@ -314,7 +318,7 @@
 
 .lead-form-underline :is(input, textarea)::placeholder {
   color: var(--muted-foreground);
-  opacity: 0.14;
+  opacity: 0.55;
 }
 
 .lead-form-underline [data-slot="select-trigger"][data-placeholder] {
